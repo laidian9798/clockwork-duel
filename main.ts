@@ -18,6 +18,15 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Clockwork Duel hands in exactly four brass-table screenshots; shout early
+// if the workshop floor is missing one, long before the judge ever looks.
+const expectedShots = ['1-table.jpg', '2-title.jpg', '3-victory.jpg', '4-defeat.jpg'];
+for (const shotName of expectedShots) {
+  const shotPath = join(here, 'screenshots', shotName);
+  if (!existsSync(shotPath)) console.error(`clockwork-duel: missing screenshot ${shotName}`);
+}
+console.log('clockwork-duel: winding the mainspring, packing the duel for the judge');
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
